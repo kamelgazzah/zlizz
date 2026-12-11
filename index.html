@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17211f">
+<meta name="description" content="Zlizz — générateur interactif de zellige et de mosaïques géométriques du Maghreb : motifs tunisiens, algériens et marocains. Créez, personnalisez et exportez vos motifs en PNG et SVG.">
+<meta name="keywords" content="Zlizz, zellige, zellij, zelij, mosaïque, mosaïque islamique, art géométrique, pavage géométrique, Tunisie, تونس, Tunisia, Tunisie zellige, Qallaline, قلالين, Algérie, الجزائر, Algeria, Maroc, المغرب, Morocco, Maghreb, کاشی کاری, çini, Türk çinisi, زليج, فسيفساء, فسيفساء مغاربية, Moroccan zellige, Tunisian tiles, Algerian zellige, geometric patterns, Islamic geometric art, 瓷砖, 摩洛哥马赛克, 几何图案, 突尼斯, 阿尔及利亚, 摩洛哥">
+<meta name="author" content="Kamel El Gazzah">
+<link rel="canonical" href="https://kamelgazzah.github.io/zlizz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zlizz — Maghreb Zellige Pattern Studio">
+<meta property="og:description" content="Create, explore and export repeating geometric zellige patterns inspired by Tunisia, Algeria and Morocco.">
+<meta property="og:locale" content="fr_TN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Zlizz","alternateName":["Zellige Studio","Zellij Pattern Generator","زليج","زليج مغاربي"],"applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["fr","ar","en","zh-CN","tr"],"author":{"@type":"Person","name":"Kamel El Gazzah"},"description":"Interactive generator of repeating geometric zellige and Maghrebi mosaic patterns inspired by Tunisia, Algeria and Morocco. Create, customize and export patterns.","keywords":"Zlizz, zellige, zellij, Tunisia, Tunisia tiles, Qallaline, Algeria, Morocco, Maghreb, geometric patterns, Islamic geometric art, زليج, تونس, الجزائر, المغرب, فسيفساء, çini, 瓷砖, 摩洛哥马赛克"}
+</script>
 <title>Zlizz — Atelier de zellige</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
@@ -12,7 +24,7 @@
 button,input,select{font:inherit}button{cursor:pointer}
 .topbar{height:66px;padding:0 clamp(16px,3vw,42px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#111917d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
 .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:760;letter-spacing:-.8px}.brand img{width:31px;height:31px}.brand small{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin-left:5px}
-.top-actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:650;transition:.2s}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#1d211b}.btn.ghost{background:transparent}
+.top-actions{display:flex;gap:8px;align-items:center}.byline{font-size:10px;color:var(--muted);white-space:nowrap}.language-select{width:auto;min-width:62px;padding:8px 7px;font-size:11px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:650;transition:.2s}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#1d211b}.btn.ghost{background:transparent}
 .layout{max-width:1540px;margin:auto;padding:25px clamp(14px,2.5vw,36px) 42px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px}
 .sidebar{background:linear-gradient(160deg,#1b2823,#17211e);border:1px solid var(--line);border-radius:var(--radius);padding:18px;height:max-content;position:sticky;top:86px}
 .side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.side-head h2{font-size:14px;margin:0}.eyebrow{font-size:9px;color:var(--accent);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
@@ -28,15 +40,15 @@ input[type=range]{width:100%;accent-color:var(--accent);height:4px;margin:7px 0 
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px 1px}.toolbar-left,.toolbar-right{display:flex;gap:7px;align-items:center}.toolbar .btn{padding:8px 11px}.hint{font-size:10px;color:var(--muted)}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 10px}.section-head h3{font-size:12px;margin:0}.section-head span{font-size:10px;color:var(--muted)}
 .variants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.variant{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:6px;cursor:pointer;min-width:0;transition:.2s}.variant:hover,.variant.active{border-color:var(--accent);transform:translateY(-2px)}.variant canvas{width:100%;aspect-ratio:1.35;display:block;border-radius:6px}.variant div{font-size:10px;color:var(--muted);padding:7px 3px 3px}
-.footer{font-size:10px;color:#77877e;margin:25px 2px 0;display:flex;justify-content:space-between;gap:15px}
+.seo-copy{margin:20px 2px 0;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#17211e;color:var(--muted);font-size:11px;line-height:1.7}.seo-copy strong{color:#d8e2da}.language-index{margin-top:7px}.language-index summary{cursor:pointer;color:#c0cfc5}.language-index p{margin:8px 0;color:#9baaa1}.footer{font-size:10px;color:#77877e;margin:25px 2px 0;display:flex;justify-content:space-between;gap:15px}
 @media(max-width:900px){.layout{grid-template-columns:260px minmax(0,1fr);gap:14px}.sidebar{padding:14px}.variants{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.topbar{height:58px}.brand small{display:none}.top-actions .btn{padding:8px 9px}.layout{display:flex;flex-direction:column;padding-top:15px}.sidebar{position:static;order:2}.main{order:1}.intro{align-items:start}.seed{display:none}.canvas-wrap{aspect-ratio:1/1}.toolbar{flex-wrap:wrap}.toolbar-left,.toolbar-right{flex-wrap:wrap}.variants{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{flex-direction:column}}
+@media(max-width:680px){.byline{display:none}.topbar{height:58px}.brand small{display:none}.top-actions .btn{padding:8px 9px}.layout{display:flex;flex-direction:column;padding-top:15px}.sidebar{position:static;order:2}.main{order:1}.intro{align-items:start}.seed{display:none}.canvas-wrap{aspect-ratio:1/1}.toolbar{flex-wrap:wrap}.toolbar-left,.toolbar-right{flex-wrap:wrap}.variants{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="topbar">
  <div class="brand"><img src="favicon.svg" alt=""><span>Zlizz <small>atelier géométrique</small></span></div>
- <div class="top-actions"><button class="btn ghost" id="savePreset">Enregistrer</button><button class="btn" id="loadPreset">Mes paramètres</button></div>
+ <div class="top-actions"><span class="byline" id="byline">by Kamel El Gazzah</span><select id="language" class="language-select" aria-label="Language"><option value="fr">FR</option><option value="ar">عربي</option><option value="en">EN</option><option value="zh-CN">中文</option><option value="tr">TR</option></select><button class="btn ghost" id="savePreset">Enregistrer</button><button class="btn" id="loadPreset">Mes paramètres</button></div>
 </header>
 <div class="layout">
 <aside class="sidebar">
@@ -72,7 +84,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:4px;margin:7px 0 
   <div class="variant"><canvas width="480" height="300"></canvas><div>Variation 03</div></div>
   <div class="variant"><canvas width="480" height="300"></canvas><div>Variation 04</div></div>
  </div>
- <div class="footer"><span>Zlizz — un terrain de jeu pour les géométries du Maghreb.</span><span>100 % navigateur · aucune donnée envoyée</span></div>
+ <section class="seo-copy" id="seoCopy"><strong>Zlizz</strong> — atelier de zellige et générateur de motifs géométriques répétitifs inspirés des arts décoratifs de Tunisie (Qallaline), d’Algérie et du Maroc. Explorez les mosaïques maghrébines, les étoiles, les rosaces, les symétries et les pavages, puis exportez vos créations.
+ <details class="language-index"><summary>À propos de Zlizz · About Zlizz · حول Zlizz · 关于 Zlizz · Zlizz hakkında</summary>
+ <p lang="ar" dir="rtl">Zlizz — ورشة للزليج ومولّد زخارف هندسية متكررة مستوحاة من الفنون الزخرفية في تونس والجزائر والمغرب. اكتشف الفسيفساء المغاربية والنجوم والوريدات والتناظر والتبليط.</p>
+ <p lang="en">Zlizz is a zellige and geometric mosaic pattern generator inspired by Tunisia, Algeria and Morocco. Explore Maghrebi tiles, Tunisian Qallaline, Moroccan zellij, stars, rosettes, symmetry and repeating patterns.</p>
+ <p lang="zh-CN">Zlizz 是一款受突尼斯、阿尔及利亚和摩洛哥装饰艺术启发的马赛克与几何图案生成器。探索马格里布瓷砖、突尼斯卡拉林、摩洛哥泽利吉、星形、玫瑰花窗与重复图案。</p>
+ <p lang="tr">Zlizz, Tunus, Cezayir ve Fas süsleme sanatlarından ilham alan bir zellig ve geometrik mozaik desen oluşturucusudur. Mağrip çinilerini, Kallalin'i, zellij'i, yıldızları, rozetleri ve tekrarlayan desenleri keşfedin.</p>
+ </details></section>
+ <div class="footer"><span>Zlizz — un terrain de jeu pour les géométries du Maghreb.</span><span>100 % navigateur · aucune donnée envoyée · by Kamel El Gazzah</span></div>
 </main>
 </div>
 <script>
@@ -155,6 +174,79 @@ $('savePreset').onclick=()=>{localStorage.setItem('zlizz-preset',JSON.stringify(
 $('loadPreset').onclick=()=>{try{const p=JSON.parse(localStorage.getItem('zlizz-preset'));if(!p)throw 0;seed=p.seed;write(p.settings);render()}catch(e){alert('Aucun paramètre enregistré dans ce navigateur.') }};
 $('variants').addEventListener('click',e=>{const card=e.target.closest('.variant');if(!card)return;current=[...$('variants').children].indexOf(card);seed+=current*173;draw($('art'),state,seed);$('seedLabel').textContent='GRAINE · '+String(seed).padStart(6,'0');renderVariants()});
 sync();render();
+const languageNames=['fr','ar','en','zh-CN','tr'];
+const lex={
+'atelier géométrique':['atelier géométrique','استوديو هندسي','geometric studio','几何图案工作室','geometri atölyesi'],
+'01 / réglages':['01 / réglages','01 / الإعدادات','01 / settings','01 / 设置','01 / ayarlar'],
+'↓ Paramètres':['↓ Paramètres','↓ الإعدادات','↓ Settings','↓ 参数','↓ Ayarlar'],
+'Enregistrer':['Enregistrer','حفظ','Save','保存','Kaydet'],'Mes paramètres':['Mes paramètres','إعداداتي','My settings','我的设置','Ayarlarım'],
+'Composer un motif':['Composer un motif','صمّم زخرفة','Create a pattern','创建图案','Desen oluştur'],
+'Tradition':['Tradition','الطراز','Tradition','风格传统','Gelenek'],
+'Tunisie · Qallaline':['Tunisie · Qallaline','تونس · القلالين','Tunisia · Qallaline','突尼斯 · 卡拉林','Tunus · Kallalin'],
+'Algérie · zellige maghrébin':['Algérie · zellige maghrébin','الجزائر · الزليج المغاربي','Algeria · Maghrebi zellige','阿尔及利亚 · 马格里布马赛克','Cezayir · Mağrip zelligesi'],
+'Maroc · zellij':['Maroc · zellij','المغرب · الزليج','Morocco · zellij','摩洛哥 · 泽利吉','Fas · zellij'],
+'Maghreb · métissage':['Maghreb · métissage','المغرب العربي · مزيج','Maghreb · fusion','马格里布 · 融合','Mağrip · sentez'],
+'Famille géométrique':['Famille géométrique','العائلة الهندسية','Geometry family','几何类型','Geometri ailesi'],
+'Étoiles & polygones':['Étoiles & polygones','نجوم ومضلعات','Stars & polygons','星形与多边形','Yıldızlar ve çokgenler'],
+'Croix & entrelacs':['Croix & entrelacs','صلبان وتشابكات','Crosses & interlaces','十字与交织纹样','Haçlar ve geçmeler'],
+'Rosaces':['Rosaces','وريدات','Rosettes','玫瑰花窗','Rozetler'],
+'Trame carrée':['Trame carrée','شبكة مربعة','Square grid','方形网格','Kare ızgara'],
+'Étoiles rayonnantes':['Étoiles rayonnantes','نجوم مشعة','Radiating stars','放射状星形','Işınsal yıldızlar'],
+'Symétrie':['Symétrie','التناظر','Symmetry','对称','Simetri'],
+'Octogonale · 8 axes':['Octogonale · 8 axes','ثماني · ٨ محاور','Octagonal · 8 axes','八边形 · 8轴','Sekizgen · 8 eksen'],
+'Quadratique · 4 axes':['Quadratique · 4 axes','رباعي · ٤ محاور','Quadrilateral · 4 axes','四重 · 4轴','Dört yönlü · 4 eksen'],
+'Hexagonale · 6 axes':['Hexagonale · 6 axes','سداسي · ٦ محاور','Hexagonal · 6 axes','六边形 · 6轴','Altıgen · 6 eksen'],
+'Rayonnante · 12 axes':['Rayonnante · 12 axes','شعاعي · ١٢ محوراً','Radial · 12 axes','放射状 · 12轴','Radyal · 12 eksen'],
+'Bilatérale · 2 axes':['Bilatérale · 2 axes','ثنائي · محوران','Bilateral · 2 axes','双侧 · 2轴','İki yönlü · 2 eksen'],
+'Palette chromatique':['Palette chromatique','لوحة الألوان','Color palette','色彩方案','Renk paleti'],
+'Bleu, blanc & miel':['Bleu, blanc & miel','أزرق وأبيض وعسلي','Blue, white & honey','蓝、白与蜂蜜色','Mavi, beyaz ve bal rengi'],
+'Bleu Sidi Bou Saïd':['Bleu Sidi Bou Saïd','أزرق سيدي بوسعيد','Sidi Bou Said blue','西迪布赛义德蓝','Sidi Bou Said mavisi'],
+'Terre cuite & olive':['Terre cuite & olive','طوبي وزيتوني','Terracotta & olive','陶土色与橄榄绿','Kiremit ve zeytin'],
+'Vert, safran & ivoire':['Vert, safran & ivoire','أخضر وزعفران وعاجي','Green, saffron & ivory','绿色、藏红花与象牙白','Yeşil, safran ve fildişi'],
+'Turquoise & cobalt':['Turquoise & cobalt','فيروزي وكوبالت','Turquoise & cobalt','绿松石色与钴蓝','Turkuaz ve kobalt'],
+'Nuit & cuivre':['Nuit & cuivre','ليلي ونحاسي','Night & copper','夜色与铜色','Gece ve bakır'],
+'Monochrome':['Monochrome','أحادي اللون','Monochrome','单色','Tek renk'],
+'Personnalisée':['Personnalisée','مخصص','Custom','自定义','Özel'],
+'principale':['principale','أساسي','primary','主色','ana renk'],'contraste':['contraste','تباين','contrast','对比色','kontrast'],
+'Taille des carreaux':['Taille des carreaux','حجم البلاطات','Tile size','瓷砖尺寸','Fayans boyutu'],
+'Complexité du motif':['Complexité du motif','تعقيد الزخرفة','Pattern complexity','图案复杂度','Desen karmaşıklığı'],
+'Rotation':['Rotation','الدوران','Rotation','旋转','Döndürme'],
+'Largeur des joints':['Largeur des joints','عرض الفواصل','Grout width','砖缝宽度','Derz genişliği'],
+'Variation / irrégularité':['Variation / irrégularité','التنوع / عدم الانتظام','Variation / irregularity','变化 / 不规则度','Varyasyon / düzensizlik'],
+'Fond / joint':['Fond / joint','الخلفية / الفواصل','Background / grout','背景 / 接缝','Arka plan / derz'],'couleur du fond':['couleur du fond','لون الخلفية','background color','背景颜色','arka plan rengi'],
+'Texture artisanale subtile':['Texture artisanale subtile','ملمس حرفي خفيف','Subtle handmade texture','细腻手工质感','Hafif el işi dokusu'],
+'Répétition continue (sans bordure)':['Répétition continue (sans bordure)','تكرار متواصل (دون حواف)','Seamless repeat','无缝连续重复','Kesintisiz tekrar'],
+'Surprends-moi':['Surprends-moi','فاجئني','Surprise me','给我惊喜','Beni şaşırt'],
+'Actualiser':['Actualiser','تحديث','Refresh','刷新','Yenile'],
+'Laboratoire de motifs · Maghreb':['Laboratoire de motifs · Maghreb','مختبر الزخارف · المغرب العربي','Pattern lab · Maghreb','图案实验室 · 马格里布','Desen laboratuvarı · Mağrip'],
+'Le rythme de la géométrie.':['Le rythme de la géométrie.','إيقاع الهندسة.','The rhythm of geometry.','几何的韵律。','Geometrinin ritmi.'],
+'Composez, répétez et réinventez les surfaces de zellige.':['Composez, répétez et réinventez les surfaces de zellige.','صمّم وكرّر وأعد ابتكار أسطح الزليج.','Compose, repeat and reinvent zellige surfaces.','设计、重复并重新演绎马赛克表面。','Zellig yüzeyleri tasarlayın, tekrarlayın ve yeniden yorumlayın.'],
+'GRAINE · ':'GRAINE · ','Une séquence de variations':['Une séquence de variations','سلسلة من التنويعات','A sequence of variations','连续图案变体','Varyasyon dizisi'],
+'Choisissez une variation pour l’agrandir':['Choisissez une variation pour l’agrandir','اختر تنويعة لعرضها بحجم أكبر','Choose a variation to enlarge','选择一个变体放大','Büyütmek için bir varyasyon seçin'],
+'Motif suivant →':['Motif suivant →','الزخرفة التالية ←','Next pattern →','下一个图案 →','Sonraki desen →'],
+'Zlizz — un terrain de jeu pour les géométries du Maghreb.':['Zlizz — un terrain de jeu pour les géométries du Maghreb.','Zlizz — فضاء تجريبي لهندسة المغرب العربي.','Zlizz — a playground for Maghrebi geometry.','Zlizz — 马格里布几何艺术的创作空间。','Zlizz — Mağrip geometrisi için yaratıcı bir alan.'],
+'100 % navigateur · aucune donnée envoyée · by Kamel El Gazzah':['100 % navigateur · aucune donnée envoyée · by Kamel El Gazzah','يعمل بالكامل في المتصفح · لا تُرسل أي بيانات · by Kamel El Gazzah','100% browser-based · no data sent · by Kamel El Gazzah','完全在浏览器运行 · 不发送数据 · by Kamel El Gazzah','Tamamen tarayıcıda · veri gönderilmez · by Kamel El Gazzah'],
+'Zlizz — atelier de zellige et générateur de motifs géométriques répétitifs inspirés des arts décoratifs de Tunisie (Qallaline), d’Algérie et du Maroc. Explorez les mosaïques maghrébines, les étoiles, les rosaces, les symétries et les pavages, puis exportez vos créations.':[
+'Zlizz — atelier de zellige et générateur de motifs géométriques répétitifs inspirés des arts décoratifs de Tunisie (Qallaline), d’Algérie et du Maroc. Explorez les mosaïques maghrébines, les étoiles, les rosaces, les symétries et les pavages, puis exportez vos créations.',
+'Zlizz — ورشة للزليج ومولّد زخارف هندسية متكررة مستوحاة من الفنون الزخرفية في تونس (القلالين) والجزائر والمغرب. اكتشف الفسيفساء المغاربية والنجوم والوريدات والتناظر والتبليط، ثم صدّر إبداعاتك.',
+'Zlizz — a zellige studio and repeating geometric pattern generator inspired by the decorative arts of Tunisia (Qallaline), Algeria and Morocco. Explore Maghrebi mosaics, stars, rosettes, symmetry and tiling, then export your creations.',
+'Zlizz — 马赛克创作工作室与重复几何图案生成器，灵感来自突尼斯（卡拉林）、阿尔及利亚和摩洛哥的装饰艺术。探索马格里布马赛克、星形、玫瑰花窗、对称与铺砖，并导出作品。',
+'Zlizz — Tunus (Kallalin), Cezayir ve Fas dekoratif sanatlarından ilham alan zellig atölyesi ve tekrarlayan geometrik desen oluşturucu. Mağrip mozaiklerini, yıldızları, rozetleri, simetriyi ve döşemeleri keşfedin; tasarımlarınızı dışa aktarın.'
+]};
+function applyLanguage(lang){if(!languageNames.includes(lang))lang='fr';const idx=languageNames.indexOf(lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('language').value=lang;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const raw=node.nodeValue,trim=raw.trim();const entry=Object.entries(lex).find(([key,values])=>key===trim||(Array.isArray(values)&&values.includes(trim)));if(entry&&Array.isArray(entry[1]))node.nodeValue=raw.replace(trim,entry[1][idx]);}
+ document.title=({fr:'Zlizz — Atelier de zellige',ar:'Zlizz — استوديو الزليج',en:'Zlizz — Zellige Pattern Studio','zh-CN':'Zlizz — 马赛克图案工作室',tr:'Zlizz — Zellig Desen Atölyesi'})[lang];
+ document.querySelector('meta[name="description"]').content=({fr:'Zlizz — générateur de zellige tunisien, algérien et marocain. Créez et exportez des motifs géométriques.',ar:'Zlizz — مولّد الزليج التونسي والجزائري والمغربي. أنشئ زخارف هندسية وصدّرها.',en:'Zlizz — Tunisian, Algerian and Moroccan zellige pattern generator. Create and export geometric designs.','zh-CN':'Zlizz — 突尼斯、阿尔及利亚和摩洛哥马赛克图案生成器。创建并导出几何设计。',tr:'Zlizz — Tunus, Cezayir ve Fas zellig desen oluşturucu. Geometrik tasarımlar oluşturun ve dışa aktarın.'})[lang];
+ 
+ const seedText=$('seedLabel').textContent.match(/[0-9]{6}/);if(seedText)$('seedLabel').textContent=({fr:'GRAINE · ',ar:'البذرة · ',en:'SEED · ','zh-CN':'种子 · ',tr:'TOHUM · '})[lang]+seedText[0];
+ const styleText=$('styleTag').textContent;const styleMap={'Tunisie · Qallaline':['Tunisie · Qallaline','تونس · القلالين','Tunisia · Qallaline','突尼斯 · 卡拉林','Tunus · Kallalin'],'Algérie · zellige maghrébin':['Algérie · zellige maghrébin','الجزائر · الزليج المغاربي','Algeria · Maghrebi zellige','阿尔及利亚 · 马格里布马赛克','Cezayir · Mağrip zelligesi'],'Maroc · zellij':['Maroc · zellij','المغرب · الزليج','Morocco · zellij','摩洛哥 · 泽利吉','Fas · zellij'],'Maghreb · métissage':['Maghreb · métissage','المغرب العربي · مزيج','Maghreb · fusion','马格里布 · 融合','Mağrip · sentez']};if(styleMap[styleText])$('styleTag').textContent=styleMap[styleText][idx];
+ [...$('variants').children].forEach((card,i)=>{card.querySelector('div').textContent=({fr:'Variation ',ar:'تنويعة ',en:'Variation ','zh-CN':'变体 ',tr:'Varyasyon '})[lang]+String(i+1).padStart(2,'0')});
+}
+const baseRender=render;render=function(){baseRender();applyLanguage($('language').value)};
+$('language').addEventListener('change',e=>applyLanguage(e.target.value));
+const originalSave=$('savePreset').onclick, originalLoad=$('loadPreset').onclick;
+$('savePreset').addEventListener('click',()=>{const lang=$('language').value;setTimeout(()=>{if($('savePreset').textContent.includes('✓'))$('savePreset').textContent=({fr:'Enregistré ✓',ar:'تم الحفظ ✓',en:'Saved ✓','zh-CN':'已保存 ✓',tr:'Kaydedildi ✓'})[lang]},0)});
+applyLanguage('fr');
 })();
 </script>
 </body></html>
