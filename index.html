@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17211f">
+<title>Zlizz — Atelier de zellige</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#111917;--panel:#192320;--panel2:#202c28;--line:#31413b;--text:#edf2e9;--muted:#9baaa1;--accent:#d4a85f;--accent2:#83b5a3;--radius:15px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#2b4038 0,transparent 42%),var(--bg);color:var(--text);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{height:66px;padding:0 clamp(16px,3vw,42px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#111917d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:760;letter-spacing:-.8px}.brand img{width:31px;height:31px}.brand small{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin-left:5px}
+.top-actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:650;transition:.2s}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#1d211b}.btn.ghost{background:transparent}
+.layout{max-width:1540px;margin:auto;padding:25px clamp(14px,2.5vw,36px) 42px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px}
+.sidebar{background:linear-gradient(160deg,#1b2823,#17211e);border:1px solid var(--line);border-radius:var(--radius);padding:18px;height:max-content;position:sticky;top:86px}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.side-head h2{font-size:14px;margin:0}.eyebrow{font-size:9px;color:var(--accent);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.field{margin:0 0 14px}.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.field label,.field-head label{font-size:11px;color:#c8d3cc;font-weight:650}.value{font-size:10px;color:var(--accent);font-variant-numeric:tabular-nums}
+select,input[type=number],input[type=text]{width:100%;background:#101916;border:1px solid #34443d;color:var(--text);border-radius:8px;padding:9px 10px;outline:none;font-size:12px}select:focus,input:focus{border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:4px;margin:7px 0 3px}
+.color-row{display:flex;gap:7px;align-items:center}.color-row input[type=color]{width:35px;height:31px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#101916}.color-row span{font-size:10px;color:var(--muted)}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.swatch{width:19px;height:19px;border-radius:50%;border:2px solid #ffffff33;cursor:pointer}.swatch.active{outline:2px solid var(--accent);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.divider{height:1px;background:var(--line);margin:16px 0}
+.checkline{display:flex;align-items:center;gap:8px;font-size:11px;color:#c8d3cc;margin:10px 0}.checkline input{accent-color:var(--accent)}
+.main{min-width:0}.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:3px 2px 17px}.intro h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1.2px;margin:4px 0 5px}.intro p{margin:0;color:var(--muted);font-size:12px}.seed{font-size:10px;color:var(--muted);white-space:nowrap}
+.stage{border:1px solid var(--line);border-radius:17px;background:#0d1412;padding:12px;box-shadow:0 20px 70px #0005}.canvas-wrap{position:relative;overflow:hidden;border-radius:10px;background:#d9d0b8;aspect-ratio:16/10;display:grid;place-items:center}.canvas-wrap canvas{display:block;width:100%;height:100%;object-fit:contain}.canvas-tag{position:absolute;left:13px;top:13px;background:#111d19cc;color:#edf2e9;border:1px solid #ffffff25;border-radius:7px;padding:6px 9px;font-size:9px;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(8px)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px 1px}.toolbar-left,.toolbar-right{display:flex;gap:7px;align-items:center}.toolbar .btn{padding:8px 11px}.hint{font-size:10px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 10px}.section-head h3{font-size:12px;margin:0}.section-head span{font-size:10px;color:var(--muted)}
+.variants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.variant{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:6px;cursor:pointer;min-width:0;transition:.2s}.variant:hover,.variant.active{border-color:var(--accent);transform:translateY(-2px)}.variant canvas{width:100%;aspect-ratio:1.35;display:block;border-radius:6px}.variant div{font-size:10px;color:var(--muted);padding:7px 3px 3px}
+.footer{font-size:10px;color:#77877e;margin:25px 2px 0;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:900px){.layout{grid-template-columns:260px minmax(0,1fr);gap:14px}.sidebar{padding:14px}.variants{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.topbar{height:58px}.brand small{display:none}.top-actions .btn{padding:8px 9px}.layout{display:flex;flex-direction:column;padding-top:15px}.sidebar{position:static;order:2}.main{order:1}.intro{align-items:start}.seed{display:none}.canvas-wrap{aspect-ratio:1/1}.toolbar{flex-wrap:wrap}.toolbar-left,.toolbar-right{flex-wrap:wrap}.variants{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><img src="favicon.svg" alt=""><span>Zlizz <small>atelier géométrique</small></span></div>
+ <div class="top-actions"><button class="btn ghost" id="savePreset">Enregistrer</button><button class="btn" id="loadPreset">Mes paramètres</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-head"><h2>Composer un motif</h2><span class="eyebrow">01 / réglages</span></div>
+ <div class="field"><div class="field-head"><label for="region">Tradition</label></div><select id="region"><option value="tunisia">Tunisie · Qallaline</option><option value="algeria">Algérie · zellige maghrébin</option><option value="morocco">Maroc · zellij</option><option value="mix">Maghreb · métissage</option></select></div>
+ <div class="field"><div class="field-head"><label for="geometry">Famille géométrique</label></div><select id="geometry"><option value="star">Étoiles & polygones</option><option value="cross">Croix & entrelacs</option><option value="rosette">Rosaces</option><option value="grid">Trame carrée</option><option value="arabesque">Étoiles rayonnantes</option></select></div>
+ <div class="field"><div class="field-head"><label for="symmetry">Symétrie</label></div><select id="symmetry"><option value="8">Octogonale · 8 axes</option><option value="4">Quadratique · 4 axes</option><option value="6">Hexagonale · 6 axes</option><option value="12">Rayonnante · 12 axes</option><option value="2">Bilatérale · 2 axes</option></select></div>
+ <div class="divider"></div>
+ <div class="field"><div class="field-head"><label for="palette">Palette chromatique</label></div><select id="palette"><option value="heritage">Bleu, blanc & miel</option><option value="sidi">Bleu Sidi Bou Saïd</option><option value="earth">Terre cuite & olive</option><option value="fassi">Vert, safran & ivoire</option><option value="algiers">Turquoise & cobalt</option><option value="night">Nuit & cuivre</option><option value="mono">Monochrome</option><option value="custom">Personnalisée</option></select><div class="swatches" id="swatches"></div></div>
+ <div class="two"><div class="field"><div class="field-head"><label for="colorA">Couleur A</label></div><div class="color-row"><input type="color" id="colorA" value="#176b83"><span>principale</span></div></div><div class="field"><div class="field-head"><label for="colorB">Couleur B</label></div><div class="color-row"><input type="color" id="colorB" value="#e5d7b5"><span>contraste</span></div></div></div>
+ <div class="divider"></div>
+ <div class="field"><div class="field-head"><label for="scale">Taille des carreaux</label><span class="value" id="scaleVal"></span></div><input id="scale" type="range" min="3" max="12" value="6"></div>
+ <div class="field"><div class="field-head"><label for="complexity">Complexité du motif</label><span class="value" id="complexityVal"></span></div><input id="complexity" type="range" min="1" max="10" value="6"></div>
+ <div class="field"><div class="field-head"><label for="rotation">Rotation</label><span class="value" id="rotationVal"></span></div><input id="rotation" type="range" min="0" max="45" value="0"></div>
+ <div class="field"><div class="field-head"><label for="grout">Largeur des joints</label><span class="value" id="groutVal"></span></div><input id="grout" type="range" min="0" max="8" value="2"></div>
+ <div class="field"><div class="field-head"><label for="variation">Variation / irrégularité</label><span class="value" id="variationVal"></span></div><input id="variation" type="range" min="0" max="10" value="2"></div>
+ <div class="field"><div class="field-head"><label for="background">Fond / joint</label></div><div class="color-row"><input type="color" id="background" value="#e8dfc9"><span>couleur du fond</span></div></div>
+ <label class="checkline"><input type="checkbox" id="texture" checked> Texture artisanale subtile</label>
+ <label class="checkline"><input type="checkbox" id="seamless" checked> Répétition continue (sans bordure)</label>
+ <div class="divider"></div>
+ <div class="two"><button class="btn" id="randomize">Surprends-moi</button><button class="btn primary" id="apply">Actualiser</button></div>
+</aside>
+<main class="main">
+ <div class="intro"><div><div class="eyebrow">Laboratoire de motifs · Maghreb</div><h1>Le rythme de la géométrie.</h1><p>Composez, répétez et réinventez les surfaces de zellige.</p></div><div class="seed" id="seedLabel">GRAINE · 000001</div></div>
+ <section class="stage">
+  <div class="canvas-wrap"><canvas id="art" width="1200" height="750"></canvas><span class="canvas-tag" id="styleTag">Tunisie · Qallaline</span></div>
+  <div class="toolbar"><div class="toolbar-left"><button class="btn primary" id="png">↓ PNG</button><button class="btn" id="svg">↓ SVG</button><button class="btn" id="json">↓ Paramètres</button></div><div class="toolbar-right"><button class="btn" id="prev">←</button><button class="btn" id="next">Motif suivant →</button></div></div>
+ </section>
+ <div class="section-head"><h3>Une séquence de variations</h3><span>Choisissez une variation pour l'agrandir</span></div>
+ <div class="variants" id="variants">
+  <div class="variant"><canvas width="480" height="300"></canvas><div>Variation 01</div></div>
+  <div class="variant"><canvas width="480" height="300"></canvas><div>Variation 02</div></div>
+  <div class="variant"><canvas width="480" height="300"></canvas><div>Variation 03</div></div>
+  <div class="variant"><canvas width="480" height="300"></canvas><div>Variation 04</div></div>
+ </div>
+ <div class="footer"><span>Zlizz — un terrain de jeu pour les géométries du Maghreb.</span><span>100 % navigateur · aucune donnée envoyée</span></div>
+</main>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const palettes={
+ heritage:['#176b83','#e7dfc9','#c78b45','#f7f1e5','#244b50'],
+ sidi:['#1686a0','#f4eee0','#174f70','#d8b76d','#ffffff'],
+ earth:['#a94f35','#d5a46a','#596b45','#f0dfbd','#743c30'],
+ fassi:['#176b55','#e9d9a8','#d49a36','#f6edda','#334d42'],
+ algiers:['#087f91','#174d86','#e9dfc9','#c8a86b','#f7f3e8'],
+ night:['#142d36','#b87348','#d9c49b','#31535a','#efe1c5'],
+ mono:['#303c3b','#d9d6c9','#7c8981','#f1eee4','#56645d']
+};
+let seed=Date.now()%999999, current=0, state={};
+const ids=['region','geometry','symmetry','palette','colorA','colorB','scale','complexity','rotation','grout','variation','background','texture','seamless'];
+function read(){const s={};ids.forEach(k=>s[k]=$(k).type==='checkbox'?$(k).checked:$(k).value);return s}
+function write(s){ids.forEach(k=>{if(s[k]!==undefined){if($(k).type==='checkbox')$(k).checked=!!s[k];else $(k).value=s[k]}});sync()}
+function sync(){
+ const p=palettes[$('palette').value]||palettes.heritage;
+ if($('palette').value!=='custom'){$('colorA').value=p[0];$('colorB').value=p[1];$('background').value=p[3]}
+ ['scale','complexity','rotation','grout','variation'].forEach(k=>$(k+'Val').textContent=$(k).value+(k==='rotation'?'°':''));
+ $('swatches').innerHTML=(palettes[$('palette').value]||p).map((c,i)=>`<span class="swatch ${i===0?'active':''}" style="background:${c}" title="${c}"></span>`).join('');
+ $('styleTag').textContent=({tunisia:'Tunisie · Qallaline',algeria:'Algérie · zellige maghrébin',morocco:'Maroc · zellij',mix:'Maghreb · métissage'})[$('region').value];
+}
+function rngFactory(n){let a=(Number(n)||1)>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function polygon(ctx,x,y,r,sides,rot,fill,stroke,lw){ctx.beginPath();for(let i=0;i<sides;i++){let a=rot+i*Math.PI*2/sides,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(lw){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}}
+function motif(ctx,x,y,unit,s,rand){
+ const pal=palettes[s.palette]||palettes.heritage, a=s.colorA,b=s.colorB,bg=s.background;
+ const n=Number(s.complexity),sym=Number(s.symmetry),rot=Number(s.rotation)*Math.PI/180;
+ const variation=Number(s.variation)/10, gap=Number(s.grout)*.55;
+ const base=unit*.48-gap, jitter=()=>1+(rand()-.5)*variation*.22;
+ const kind=s.geometry;ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+ const sides=kind==='grid'?4:kind==='cross'?4:kind==='rosette'?12:kind==='arabesque'?16:sym;
+ polygon(ctx,0,0,base,sides,Math.PI/4,bg,a,Math.max(.5,gap*.35));
+ if(kind==='cross'){
+  for(let i=0;i<4;i++){ctx.save();ctx.rotate(i*Math.PI/2);ctx.fillStyle=pal[2];ctx.beginPath();ctx.moveTo(-base*.2,-base*.8);ctx.lineTo(base*.2,-base*.8);ctx.lineTo(base*.2,base*.2);ctx.lineTo(base*.8,base*.2);ctx.lineTo(base*.8,base*.55);ctx.lineTo(-base*.2,base*.55);ctx.closePath();ctx.fill();ctx.restore()}
+ }else if(kind==='grid'){
+  ctx.fillStyle=a;ctx.fillRect(-base*.55,-base*.55,base*1.1,base*1.1);
+  ctx.fillStyle=b;ctx.fillRect(-base*.35,-base*.35,base*.7,base*.7);
+  polygon(ctx,0,0,base*.29,4,Math.PI/4,pal[2],bg,gap*.5);
+ }else{
+  polygon(ctx,0,0,base*.82,sides,0,a,b,gap*.55);
+  polygon(ctx,0,0,base*.62,sides,Math.PI/sides,b,bg,gap*.35);
+  const rays=Math.min(16,Math.max(4,sym));
+  for(let i=0;i<rays;i++){
+   ctx.save();ctx.rotate(i*Math.PI*2/rays);
+   ctx.fillStyle=i%2?pal[2]:pal[4];ctx.beginPath();ctx.moveTo(0,-base*.58);ctx.lineTo(base*.13*jitter(),-base*.18);ctx.lineTo(0,base*.02);ctx.lineTo(-base*.13*jitter(),-base*.18);ctx.closePath();ctx.fill();ctx.restore();
+  }
+  if(kind==='rosette'||kind==='arabesque'||n>5){
+   for(let i=0;i<rays;i++){let ang=i*Math.PI*2/rays;polygon(ctx,Math.cos(ang)*base*.31,Math.sin(ang)*base*.31,base*(.12+n*.008),4,ang,pal[i%2?2:4],bg,.7)}
+  }
+ }
+ polygon(ctx,0,0,base*(.10+n*.012),4,Math.PI/4,pal[2],bg,.8);
+ if(s.texture){ctx.globalAlpha=.11;for(let i=0;i<22;i++){ctx.fillStyle=i%2?'#fff':'#15221e';ctx.fillRect((rand()-.5)*unit,(rand()-.5)*unit,rand()*2+0.4,rand()*2+0.4)}}
+ ctx.restore();
+}
+function draw(canvas,s,sd){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,rand=rngFactory(sd);
+ const pal=palettes[s.palette]||palettes.heritage;ctx.fillStyle=s.background;ctx.fillRect(0,0,w,h);
+ let cols=Number(s.scale)+2,unit=w/cols,rows=Math.ceil(h/(unit*.86))+2;
+ const stagger=s.geometry==='grid'?0:.5;
+ for(let r=-1;r<rows;r++)for(let c=-1;c<cols+1;c++){
+  let x=c*unit+(r%2?unit*stagger:0),y=r*unit*.86;
+  motif(ctx,x,y,unit,s,rand);
+ }
+ if(s.texture){ctx.fillStyle='#fff';ctx.globalAlpha=.045;for(let i=0;i<Math.floor(w*h/1500);i++){ctx.fillRect(rand()*w,rand()*h,1,1)}ctx.globalAlpha=1}
+}
+function render(){state=read();draw($('art'),state,seed);$('seedLabel').textContent='GRAINE · '+String(seed).padStart(6,'0');sync();renderVariants()}
+function renderVariants(){const cards=[...$('variants').children];cards.forEach((card,i)=>{draw(card.querySelector('canvas'),state,seed+i*173);card.classList.toggle('active',i===current);card.querySelector('div').textContent='Variation '+String(i+1).padStart(2,'0')})}
+function next(){seed=(seed+7919)%999999;current=(current+1)%4;render()}
+function download(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ids.forEach(k=>$(k).addEventListener('input',()=>{if(k==='palette')sync();render()}));
+$('apply').onclick=render;$('next').onclick=next;$('prev').onclick=()=>{seed=(seed+999999-7919)%999999;current=(current+3)%4;render()};
+$('randomize').onclick=()=>{const rand=rngFactory(Date.now());$('region').value=['tunisia','algeria','morocco','mix'][Math.floor(rand()*4)];$('geometry').selectedIndex=Math.floor(rand()*5);$('symmetry').value=['2','4','6','8','12'][Math.floor(rand()*5)];$('palette').value=Object.keys(palettes)[Math.floor(rand()*7)];['scale','complexity','rotation','grout','variation'].forEach(k=>$(k).value=Math.floor(rand()*(Number($(k).max)-Number($(k).min)+1))+Number($(k).min));seed=Math.floor(rand()*999999);sync();render()};
+$('png').onclick=()=> $('art').toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zlizz-'+seed+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png');
+$('svg').onclick=()=>{const png=$('art').toDataURL('image/png');const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750"><image width="1200" height="750" href="${png}"/></svg>`;download('zlizz-'+seed+'.svg','image/svg+xml',svg)};
+$('json').onclick=()=>download('zlizz-parametres-'+seed+'.json','application/json',JSON.stringify({app:'Zlizz',version:1,seed,settings:read()},null,2));
+$('savePreset').onclick=()=>{localStorage.setItem('zlizz-preset',JSON.stringify({seed,settings:read()}));$('savePreset').textContent='Enregistré ✓';setTimeout(()=>$('savePreset').textContent='Enregistrer',1500)};
+$('loadPreset').onclick=()=>{try{const p=JSON.parse(localStorage.getItem('zlizz-preset'));if(!p)throw 0;seed=p.seed;write(p.settings);render()}catch(e){alert('Aucun paramètre enregistré dans ce navigateur.') }};
+$('variants').addEventListener('click',e=>{const card=e.target.closest('.variant');if(!card)return;current=[...$('variants').children].indexOf(card);seed+=current*173;draw($('art'),state,seed);$('seedLabel').textContent='GRAINE · '+String(seed).padStart(6,'0');renderVariants()});
+sync();render();
+})();
+</script>
+</body></html>
