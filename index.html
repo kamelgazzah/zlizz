@@ -34,7 +34,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:4px;margin:7px 0 
 .color-row{display:flex;gap:7px;align-items:center}.color-row input[type=color]{width:35px;height:31px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#101916}.color-row span{font-size:10px;color:var(--muted)}
 .swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.swatch{width:19px;height:19px;border-radius:50%;border:2px solid #ffffff33;cursor:pointer}.swatch.active{outline:2px solid var(--accent);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.divider{height:1px;background:var(--line);margin:16px 0}
-.checkline{display:flex;align-items:center;gap:8px;font-size:11px;color:#c8d3cc;margin:10px 0}.checkline input{accent-color:var(--accent)}
+.checkline{display:flex;align-items:center;gap:8px;font-size:11px;color:#c8d3cc;margin:10px 0}.checkline input{accent-color:var(--accent)}.hint{font-size:10px;color:var(--muted);line-height:1.5}.field a{text-decoration:none}.field a:hover{text-decoration:underline}
 .main{min-width:0}.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:3px 2px 17px}.intro h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1.2px;margin:4px 0 5px}.intro p{margin:0;color:var(--muted);font-size:12px}.seed{font-size:10px;color:var(--muted);white-space:nowrap}
 .stage{border:1px solid var(--line);border-radius:17px;background:#0d1412;padding:12px;box-shadow:0 20px 70px #0005}.canvas-wrap{position:relative;overflow:hidden;border-radius:10px;background:#d9d0b8;aspect-ratio:16/10;display:grid;place-items:center}.canvas-wrap canvas{display:block;width:100%;height:100%;object-fit:contain}.canvas-tag{position:absolute;left:13px;top:13px;background:#111d19cc;color:#edf2e9;border:1px solid #ffffff25;border-radius:7px;padding:6px 9px;font-size:9px;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(8px)}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px 1px}.toolbar-left,.toolbar-right{display:flex;gap:7px;align-items:center}.toolbar .btn{padding:8px 11px}.hint{font-size:10px;color:var(--muted)}
@@ -55,6 +55,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:4px;margin:7px 0 
  <div class="side-head"><h2>Composer un motif</h2><span class="eyebrow">01 / réglages</span></div>
  <div class="field"><div class="field-head"><label for="region">Tradition</label></div><select id="region"><option value="tunisia">Tunisie · Qallaline</option><option value="algeria">Algérie · zellige maghrébin</option><option value="morocco">Maroc · zellij</option><option value="mix">Maghreb · métissage</option></select></div>
  <div class="field"><div class="field-head"><label for="geometry">Famille géométrique</label></div><select id="geometry"><option value="star">Étoiles & polygones</option><option value="cross">Croix & entrelacs</option><option value="rosette">Rosaces</option><option value="grid">Trame carrée</option><option value="arabesque">Étoiles rayonnantes</option></select></div>
+ <div class="field"><div class="field-head"><label for="motifPreset">Motif de référence</label></div><select id="motifPreset">
+  <option value="auto">Composition libre</option><option value="qallaline16">Qallaline · entrelacs 16 pointes</option><option value="qallaline14">Qallaline · entrelacs 14 pointes</option><option value="borderA">Bordure géométrique A</option><option value="borderB">Bordure de losanges B</option><option value="ellipses">Ellipses & fleur à 8 pétales</option><option value="mihrab">Panneau à arc / mihrab</option><option value="star8">Étoile à 8 pointes</option><option value="star10">Étoile à 10 pointes</option><option value="star12">Étoile à 12 pointes</option><option value="star16">Étoile à 16 pointes</option><option value="braid">Rubans entrelacés</option><option value="floral">Rosace florale</option>
+ </select></div>
+ <div class="field"><div class="field-head"><label for="tileShape">Forme des carreaux</label></div><select id="tileShape"><option value="square">Carré</option><option value="rectangleH">Rectangle horizontal</option><option value="rectangleV">Rectangle vertical</option><option value="diamond">Losange</option><option value="hexagon">Hexagone</option><option value="triangle">Triangle</option></select></div>
+ <div class="field"><div class="field-head"><label for="layout">Organisation du pavage</label></div><select id="layout"><option value="grid">Grille régulière</option><option value="brick">Décalage en briques</option><option value="diagonal">Trame diagonale</option><option value="hex">Réseau hexagonal</option><option value="bandH">Frise horizontale</option><option value="bandV">Frise verticale</option></select></div>
+ <div class="field"><div class="field-head"><label for="format">Format de composition</label></div><select id="format"><option value="landscape">Paysage · 1200 × 750</option><option value="square">Carré · 1000 × 1000</option><option value="portrait">Portrait · 750 × 1200</option><option value="bandH">Bandeau long · 1600 × 500</option><option value="bandV">Bandeau vertical · 500 × 1600</option></select></div>
+ <div class="field"><div class="field-head"><label>Références patrimoniales</label></div><div class="hint">Compositions inspirées de modèles documentés des ateliers Qallaline de Tunis.</div><div class="hint" style="margin-top:6px"><a href="https://corpus-invisu.inha.fr/s/qallaline/page/accueil" target="_blank" rel="noopener" style="color:var(--accent)">Consulter le catalogue scientifique INHA ↗</a></div></div>
  <div class="field"><div class="field-head"><label for="symmetry">Symétrie</label></div><select id="symmetry"><option value="8">Octogonale · 8 axes</option><option value="4">Quadratique · 4 axes</option><option value="6">Hexagonale · 6 axes</option><option value="12">Rayonnante · 12 axes</option><option value="2">Bilatérale · 2 axes</option></select></div>
  <div class="divider"></div>
  <div class="field"><div class="field-head"><label for="palette">Palette chromatique</label></div><select id="palette"><option value="heritage">Bleu, blanc & miel</option><option value="sidi">Bleu Sidi Bou Saïd</option><option value="earth">Terre cuite & olive</option><option value="fassi">Vert, safran & ivoire</option><option value="algiers">Turquoise & cobalt</option><option value="night">Nuit & cuivre</option><option value="mono">Monochrome</option><option value="custom">Personnalisée</option></select><div class="swatches" id="swatches"></div></div>
@@ -107,7 +114,7 @@ const palettes={
  mono:['#303c3b','#d9d6c9','#7c8981','#f1eee4','#56645d']
 };
 let seed=Date.now()%999999, current=0, state={};
-const ids=['region','geometry','symmetry','palette','colorA','colorB','scale','complexity','rotation','grout','variation','background','texture','seamless'];
+const ids=['region','geometry','motifPreset','tileShape','layout','format','symmetry','palette','colorA','colorB','scale','complexity','rotation','grout','variation','background','texture','seamless'];
 function read(){const s={};ids.forEach(k=>s[k]=$(k).type==='checkbox'?$(k).checked:$(k).value);return s}
 function write(s){ids.forEach(k=>{if(s[k]!==undefined){if($(k).type==='checkbox')$(k).checked=!!s[k];else $(k).value=s[k]}});sync()}
 function sync(){
@@ -119,57 +126,116 @@ function sync(){
 }
 function rngFactory(n){let a=(Number(n)||1)>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function polygon(ctx,x,y,r,sides,rot,fill,stroke,lw){ctx.beginPath();for(let i=0;i<sides;i++){let a=rot+i*Math.PI*2/sides,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(lw){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}}
+function starPath(ctx,rOuter,rInner,points,rotation,fill,stroke,lw){
+ ctx.beginPath();for(let i=0;i<points*2;i++){const r=i%2?rInner:rOuter,a=rotation+i*Math.PI/points-Math.PI/2,x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(lw){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}
+}
+function tileBoundary(ctx,shape,w,h,fill,stroke,lw){
+ ctx.beginPath();
+ if(shape==='diamond'){ctx.moveTo(0,-h/2);ctx.lineTo(w/2,0);ctx.lineTo(0,h/2);ctx.lineTo(-w/2,0)}
+ else if(shape==='hexagon'){for(let i=0;i<6;i++){const a=i*Math.PI/3;const x=Math.cos(a)*w/2,y=Math.sin(a)*h/2;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}}
+ else if(shape==='triangle'){ctx.moveTo(0,-h/2);ctx.lineTo(w/2,h/2);ctx.lineTo(-w/2,h/2)}
+ else ctx.rect(-w/2,-h/2,w,h);
+ ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(lw){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}
+}
 function motif(ctx,x,y,unit,s,rand){
- const pal=palettes[s.palette]||palettes.heritage, a=s.colorA,b=s.colorB,bg=s.background;
+ const pal=palettes[s.palette]||palettes.heritage,a=s.colorA,b=s.colorB,bg=s.background;
  const n=Number(s.complexity),sym=Number(s.symmetry),rot=Number(s.rotation)*Math.PI/180;
- const variation=Number(s.variation)/10, gap=Number(s.grout)*.55;
- const base=unit*.48-gap, jitter=()=>1+(rand()-.5)*variation*.22;
- const kind=s.geometry;ctx.save();ctx.translate(x,y);ctx.rotate(rot);
- const sides=kind==='grid'?4:kind==='cross'?4:kind==='rosette'?12:kind==='arabesque'?16:sym;
- polygon(ctx,0,0,base,sides,Math.PI/4,bg,a,Math.max(.5,gap*.35));
- if(kind==='cross'){
-  for(let i=0;i<4;i++){ctx.save();ctx.rotate(i*Math.PI/2);ctx.fillStyle=pal[2];ctx.beginPath();ctx.moveTo(-base*.2,-base*.8);ctx.lineTo(base*.2,-base*.8);ctx.lineTo(base*.2,base*.2);ctx.lineTo(base*.8,base*.2);ctx.lineTo(base*.8,base*.55);ctx.lineTo(-base*.2,base*.55);ctx.closePath();ctx.fill();ctx.restore()}
+ const variation=Number(s.variation)/10,gap=Number(s.grout)*.55,kind=s.geometry,preset=s.motifPreset||'auto';
+ let w=unit*(s.tileShape==='rectangleH'?1.42:s.tileShape==='rectangleV'?.72:1);
+ let h=unit*(s.tileShape==='rectangleV'?1.42:s.tileShape==='rectangleH'?.72:1);
+ if(s.tileShape==='hexagon')w=unit*1.12;
+ if(s.tileShape==='triangle')h=unit*.92;
+ const base=Math.min(w,h)*.48-gap,jitter=()=>1+(rand()-.5)*variation*.3;
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+ tileBoundary(ctx,s.tileShape,w-gap,h-gap,bg,a,Math.max(.45,gap*.4));
+ const sides=preset==='qallaline16'||preset==='star16'?16:preset==='qallaline14'?14:preset==='star12'?12:preset==='star10'?10:preset==='star8'?8:(kind==='grid'?4:kind==='cross'?4:kind==='rosette'?12:kind==='arabesque'?16:sym);
+ const radial=['qallaline16','qallaline14','star8','star10','star12','star16','rosette','arabesque','floral','auto'].includes(preset)||['star','rosette','arabesque'].includes(kind);
+ if(preset==='borderA'||preset==='borderB'||preset==='braid'||kind==='cross'){
+  const band=base*.18;
+  for(let i=0;i<4;i++){ctx.save();ctx.rotate(i*Math.PI/2);ctx.fillStyle=(i%2?pal[2]:a);ctx.beginPath();
+   if(preset==='borderA'){ctx.moveTo(-base*.95,-band);ctx.lineTo(-base*.25,-band);ctx.lineTo(0,-base*.65);ctx.lineTo(base*.25,-band);ctx.lineTo(base*.95,-band);ctx.lineTo(base*.95,band);ctx.lineTo(base*.25,band);ctx.lineTo(0,base*.65);ctx.lineTo(-base*.25,band);ctx.lineTo(-base*.95,band)}
+   else if(preset==='borderB'){ctx.moveTo(-base,-band*.65);ctx.lineTo(-base*.35,-band*.65);ctx.lineTo(0,-base*.45);ctx.lineTo(base*.35,-band*.65);ctx.lineTo(base,-band*.65);ctx.lineTo(base,band*.65);ctx.lineTo(base*.35,band*.65);ctx.lineTo(0,base*.45);ctx.lineTo(-base*.35,band*.65);ctx.lineTo(-base,band*.65)}
+   else {ctx.moveTo(-base*.9,-band);ctx.lineTo(base*.35,-band);ctx.lineTo(base*.9,0);ctx.lineTo(base*.35,band);ctx.lineTo(-base*.9,band);ctx.lineTo(-base*.35,0)}
+   ctx.closePath();ctx.fill();ctx.restore()}
+  if(preset==='borderB'){for(let i=-1;i<=1;i++){polygon(ctx,i*base*.38,0,base*.17,4,Math.PI/4,pal[3],bg,.8)}}
+ }else if(preset==='mihrab'){
+  ctx.fillStyle=a;ctx.beginPath();ctx.moveTo(-base*.72,base*.7);ctx.lineTo(-base*.72,-base*.12);ctx.quadraticCurveTo(-base*.72,-base*.9,0,-base*.95);ctx.quadraticCurveTo(base*.72,-base*.9,base*.72,-base*.12);ctx.lineTo(base*.72,base*.7);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=pal[2];ctx.lineWidth=Math.max(2,gap+2);ctx.stroke();
+  polygon(ctx,0,base*.18,base*.28,8,0,b,bg,1);
+  for(let i=0;i<4;i++){let xx=(i-1.5)*base*.28;polygon(ctx,xx,base*.48,base*.09,4,Math.PI/4,pal[3],bg,.5)}
+ }else if(preset==='ellipses'){
+  ctx.strokeStyle=a;ctx.lineWidth=Math.max(2,base*.07);
+  ctx.beginPath();ctx.ellipse(0,0,base*.78,base*.43,Math.PI/4,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,0,base*.78,base*.43,-Math.PI/4,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<8;i++){let an=i*Math.PI/4;polygon(ctx,Math.cos(an)*base*.33,Math.sin(an)*base*.33,base*.16,4,an,pal[i%2?2:4],bg,.7)}
+ }else if(preset==='floral'||kind==='rosette'){
+  for(let i=0;i<8;i++){let an=i*Math.PI/4;ctx.save();ctx.rotate(an);ctx.fillStyle=i%2?a:pal[2];ctx.beginPath();ctx.ellipse(0,-base*.37,base*.16,base*.31,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+  polygon(ctx,0,0,base*.2,8,0,b,bg,.9);
  }else if(kind==='grid'){
-  ctx.fillStyle=a;ctx.fillRect(-base*.55,-base*.55,base*1.1,base*1.1);
-  ctx.fillStyle=b;ctx.fillRect(-base*.35,-base*.35,base*.7,base*.7);
-  polygon(ctx,0,0,base*.29,4,Math.PI/4,pal[2],bg,gap*.5);
+  ctx.fillStyle=a;ctx.fillRect(-base*.56,-base*.56,base*1.12,base*1.12);
+  ctx.fillStyle=b;ctx.fillRect(-base*.36,-base*.36,base*.72,base*.72);
+  starPath(ctx,base*.31,base*.15,4,0,pal[2],bg,.8);
  }else{
-  polygon(ctx,0,0,base*.82,sides,0,a,b,gap*.55);
-  polygon(ctx,0,0,base*.62,sides,Math.PI/sides,b,bg,gap*.35);
-  const rays=Math.min(16,Math.max(4,sym));
-  for(let i=0;i<rays;i++){
-   ctx.save();ctx.rotate(i*Math.PI*2/rays);
-   ctx.fillStyle=i%2?pal[2]:pal[4];ctx.beginPath();ctx.moveTo(0,-base*.58);ctx.lineTo(base*.13*jitter(),-base*.18);ctx.lineTo(0,base*.02);ctx.lineTo(-base*.13*jitter(),-base*.18);ctx.closePath();ctx.fill();ctx.restore();
-  }
-  if(kind==='rosette'||kind==='arabesque'||n>5){
-   for(let i=0;i<rays;i++){let ang=i*Math.PI*2/rays;polygon(ctx,Math.cos(ang)*base*.31,Math.sin(ang)*base*.31,base*(.12+n*.008),4,ang,pal[i%2?2:4],bg,.7)}
+  if(radial){
+   starPath(ctx,base*.9,base*(preset==='qallaline14'?.58:.62),sides,0,a,b,Math.max(.7,gap*.5));
+   starPath(ctx,base*.65,base*.49,sides,Math.PI/sides,b,bg,.8);
+   const rays=Math.min(20,Math.max(8,sides));
+   for(let i=0;i<rays;i++){ctx.save();ctx.rotate(i*Math.PI*2/rays);ctx.fillStyle=i%2?pal[2]:pal[4];ctx.beginPath();ctx.moveTo(0,-base*.62);ctx.lineTo(base*.13*jitter(),-base*.16);ctx.lineTo(0,base*.04);ctx.lineTo(-base*.13*jitter(),-base*.16);ctx.closePath();ctx.fill();ctx.restore()}
+   for(let i=0;i<Math.min(16,n+4);i++){let an=i*Math.PI*2/Math.min(16,n+4);polygon(ctx,Math.cos(an)*base*.3,Math.sin(an)*base*.3,base*.11,4,an,pal[i%2?2:3],bg,.65)}
+  }else{
+   polygon(ctx,0,0,base*.8,sides,0,a,b,.8);
+   polygon(ctx,0,0,base*.56,sides,Math.PI/sides,b,bg,.8);
   }
  }
- polygon(ctx,0,0,base*(.10+n*.012),4,Math.PI/4,pal[2],bg,.8);
- if(s.texture){ctx.globalAlpha=.11;for(let i=0;i<22;i++){ctx.fillStyle=i%2?'#fff':'#15221e';ctx.fillRect((rand()-.5)*unit,(rand()-.5)*unit,rand()*2+0.4,rand()*2+0.4)}}
+ if(preset==='qallaline16'||preset==='qallaline14'||preset.startsWith('star'))starPath(ctx,base*.16,base*.08,4,Math.PI/4,pal[3],bg,.7);
+ else polygon(ctx,0,0,base*(.10+n*.012),4,Math.PI/4,pal[2],bg,.8);
+ if(s.texture){ctx.globalAlpha=.10;for(let i=0;i<24;i++){ctx.fillStyle=i%2?'#fff':'#15221e';ctx.fillRect((rand()-.5)*unit,(rand()-.5)*unit,rand()*2+.4,rand()*2+.4)}}
  ctx.restore();
 }
+function dimensions(format){
+ return ({square:[1000,1000],portrait:[750,1200],bandH:[1600,500],bandV:[500,1600],landscape:[1200,750]})[format]||[1200,750];
+}
 function draw(canvas,s,sd){
+ const [W,H]=canvas.id==='art'?dimensions(s.format||'landscape'):[canvas.width,canvas.height];
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,rand=rngFactory(sd);
- const pal=palettes[s.palette]||palettes.heritage;ctx.fillStyle=s.background;ctx.fillRect(0,0,w,h);
- let cols=Number(s.scale)+2,unit=w/cols,rows=Math.ceil(h/(unit*.86))+2;
- const stagger=s.geometry==='grid'?0:.5;
- for(let r=-1;r<rows;r++)for(let c=-1;c<cols+1;c++){
-  let x=c*unit+(r%2?unit*stagger:0),y=r*unit*.86;
+ ctx.fillStyle=s.background;ctx.fillRect(0,0,w,h);
+ let cols=Math.ceil(w/(w/(Number(s.scale)+2)))+2,unit=w/(Number(s.scale)+2);
+ let cellW=unit*(s.tileShape==='rectangleH'?1.42:s.tileShape==='rectangleV'?.72:1);
+ let cellH=unit*(s.tileShape==='rectangleV'?1.42:s.tileShape==='rectangleH'?.72:1);
+ if(s.tileShape==='hexagon')cellW=unit*1.12;
+ if(s.tileShape==='triangle')cellH=unit*.92;
+ let stepX=cellW,stepY=cellH;
+ const layout=s.layout||'hex';
+ if(layout==='hex'){stepY=cellH*.866}
+ if(layout==='brick'){stepY=cellH*.5}
+ if(layout==='diagonal'){stepY=cellH*.72}
+ if(layout==='bandH'){stepY=cellH*.95}
+ if(layout==='bandV'){stepX=cellW*.95;stepY=cellH}
+ let rows=Math.ceil(h/stepY)+4,columns=Math.ceil(w/stepX)+4;
+ for(let r=-2;r<rows;r++)for(let c=-2;c<columns;c++){
+  let x=c*stepX,y=r*stepY;
+  if(layout==='hex'&&r%2)x+=stepX*.5;
+  if(layout==='brick'&&r%2)x+=stepX*.5;
+  if(layout==='diagonal')x+=r*stepX*.28;
+  if(layout==='bandH')x+=((r%2)?stepX*.5:0);
+  if(layout==='bandV')y+=((c%2)?stepY*.5:0);
+  if(layout==='bandH'&&s.tileShape==='rectangleH')y=r*stepY;
+  if(layout==='bandV'&&s.tileShape==='rectangleV')x=c*stepX;
   motif(ctx,x,y,unit,s,rand);
  }
- if(s.texture){ctx.fillStyle='#fff';ctx.globalAlpha=.045;for(let i=0;i<Math.floor(w*h/1500);i++){ctx.fillRect(rand()*w,rand()*h,1,1)}ctx.globalAlpha=1}
+ if(s.texture){ctx.fillStyle='#fff';ctx.globalAlpha=.04;for(let i=0;i<Math.floor(w*h/1500);i++)ctx.fillRect(rand()*w,rand()*h,1,1);ctx.globalAlpha=1}
 }
-function render(){state=read();draw($('art'),state,seed);$('seedLabel').textContent='GRAINE · '+String(seed).padStart(6,'0');sync();renderVariants()}
+function render(){state=read();const [cw,ch]=dimensions(state.format||'landscape');$('art').width=cw;$('art').height=ch;$('art').parentElement.style.aspectRatio=cw+'/'+ch;draw($('art'),state,seed);$('seedLabel').textContent='GRAINE · '+String(seed).padStart(6,'0');sync();renderVariants()}
 function renderVariants(){const cards=[...$('variants').children];cards.forEach((card,i)=>{draw(card.querySelector('canvas'),state,seed+i*173);card.classList.toggle('active',i===current);card.querySelector('div').textContent='Variation '+String(i+1).padStart(2,'0')})}
 function next(){seed=(seed+7919)%999999;current=(current+1)%4;render()}
 function download(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 ids.forEach(k=>$(k).addEventListener('input',()=>{if(k==='palette')sync();render()}));
 $('apply').onclick=render;$('next').onclick=next;$('prev').onclick=()=>{seed=(seed+999999-7919)%999999;current=(current+3)%4;render()};
-$('randomize').onclick=()=>{const rand=rngFactory(Date.now());$('region').value=['tunisia','algeria','morocco','mix'][Math.floor(rand()*4)];$('geometry').selectedIndex=Math.floor(rand()*5);$('symmetry').value=['2','4','6','8','12'][Math.floor(rand()*5)];$('palette').value=Object.keys(palettes)[Math.floor(rand()*7)];['scale','complexity','rotation','grout','variation'].forEach(k=>$(k).value=Math.floor(rand()*(Number($(k).max)-Number($(k).min)+1))+Number($(k).min));seed=Math.floor(rand()*999999);sync();render()};
+$('randomize').onclick=()=>{const rand=rngFactory(Date.now());$('region').value=['tunisia','algeria','morocco','mix'][Math.floor(rand()*4)];$('geometry').selectedIndex=Math.floor(rand()*5);$('motifPreset').selectedIndex=Math.floor(rand()*12);$('tileShape').selectedIndex=Math.floor(rand()*6);$('layout').selectedIndex=Math.floor(rand()*6);$('format').selectedIndex=Math.floor(rand()*5);$('symmetry').value=['2','4','6','8','12'][Math.floor(rand()*5)];$('palette').value=Object.keys(palettes)[Math.floor(rand()*7)];['scale','complexity','rotation','grout','variation'].forEach(k=>$(k).value=Math.floor(rand()*(Number($(k).max)-Number($(k).min)+1))+Number($(k).min));seed=Math.floor(rand()*999999);sync();render()};
 $('png').onclick=()=> $('art').toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zlizz-'+seed+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png');
-$('svg').onclick=()=>{const png=$('art').toDataURL('image/png');const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750"><image width="1200" height="750" href="${png}"/></svg>`;download('zlizz-'+seed+'.svg','image/svg+xml',svg)};
-$('json').onclick=()=>download('zlizz-parametres-'+seed+'.json','application/json',JSON.stringify({app:'Zlizz',version:1,seed,settings:read()},null,2));
+$('svg').onclick=()=>{const png=$('art').toDataURL('image/png');const w=$('art').width,h=$('art').height;const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="${png}"/></svg>`;download('zlizz-'+seed+'.svg','image/svg+xml',svg)};
+$('json').onclick=()=>download('zlizz-parametres-'+seed+'.json','application/json',JSON.stringify({app:'Zlizz',version:2,seed,settings:read()},null,2));
 $('savePreset').onclick=()=>{localStorage.setItem('zlizz-preset',JSON.stringify({seed,settings:read()}));$('savePreset').textContent='Enregistré ✓';setTimeout(()=>$('savePreset').textContent='Enregistrer',1500)};
 $('loadPreset').onclick=()=>{try{const p=JSON.parse(localStorage.getItem('zlizz-preset'));if(!p)throw 0;seed=p.seed;write(p.settings);render()}catch(e){alert('Aucun paramètre enregistré dans ce navigateur.') }};
 $('variants').addEventListener('click',e=>{const card=e.target.closest('.variant');if(!card)return;current=[...$('variants').children].indexOf(card);seed+=current*173;draw($('art'),state,seed);$('seedLabel').textContent='GRAINE · '+String(seed).padStart(6,'0');renderVariants()});
@@ -225,6 +291,43 @@ const lex={
 'Choisissez une variation pour l’agrandir':['Choisissez une variation pour l’agrandir','اختر تنويعة لعرضها بحجم أكبر','Choose a variation to enlarge','选择一个变体放大','Büyütmek için bir varyasyon seçin'],
 'Motif suivant →':['Motif suivant →','الزخرفة التالية ←','Next pattern →','下一个图案 →','Sonraki desen →'],
 'Zlizz — un terrain de jeu pour les géométries du Maghreb.':['Zlizz — un terrain de jeu pour les géométries du Maghreb.','Zlizz — فضاء تجريبي لهندسة المغرب العربي.','Zlizz — a playground for Maghrebi geometry.','Zlizz — 马格里布几何艺术的创作空间。','Zlizz — Mağrip geometrisi için yaratıcı bir alan.'],
+'Motif de référence':['Motif de référence','نموذج زخرفي مرجعي','Reference motif','参考纹样','Referans motifi'],
+'Composition libre':['Composition libre','تكوين حر','Free composition','自由组合','Serbest kompozisyon'],
+'Qallaline · entrelacs 16 pointes':['Qallaline · entrelacs 16 pointes','القلالين · تشابك ذو ١٦ رأساً','Qallaline · 16-point interlace','卡拉林 · 16角交织纹','Kallalin · 16 uçlu geçme'],
+'Qallaline · entrelacs 14 pointes':['Qallaline · entrelacs 14 pointes','القلالين · تشابك ذو ١٤ رأساً','Qallaline · 14-point interlace','卡拉林 · 14角交织纹','Kallalin · 14 uçlu geçme'],
+'Bordure géométrique A':['Bordure géométrique A','إطار هندسي أ','Geometric border A','几何边饰 A','Geometrik bordür A'],
+'Bordure de losanges B':['Bordure de losanges B','إطار المعينات ب','Diamond border B','菱形边饰 B','Baklava bordürü B'],
+'Ellipses & fleur à 8 pétales':['Ellipses & fleur à 8 pétales','أشكال بيضاوية وزهرة بثماني بتلات','Ellipses & 8-petal flower','椭圆与八瓣花','Elipsler ve 8 yapraklı çiçek'],
+'Panneau à arc / mihrab':['Panneau à arc / mihrab','لوحة بقوس / محراب','Arched / mihrab panel','拱形 / 米哈拉布面板','Kemerli / mihrap paneli'],
+'Étoile à 8 pointes':['Étoile à 8 pointes','نجمة بثمانية رؤوس','8-point star','八角星','8 köşeli yıldız'],
+'Étoile à 10 pointes':['Étoile à 10 pointes','نجمة بعشرة رؤوس','10-point star','十角星','10 köşeli yıldız'],
+'Étoile à 12 pointes':['Étoile à 12 pointes','نجمة باثني عشر رأساً','12-point star','十二角星','12 köşeli yıldız'],
+'Étoile à 16 pointes':['Étoile à 16 pointes','نجمة بستة عشر رأساً','16-point star','十六角星','16 köşeli yıldız'],
+'Rubans entrelacés':['Rubans entrelacés','أشرطة متشابكة','Interlaced bands','交织带纹','İç içe geçmiş şeritler'],
+'Rosace florale':['Rosace florale','وردة نباتية','Floral rosette','花卉玫瑰窗','Çiçek rozeti'],
+'Forme des carreaux':['Forme des carreaux','شكل البلاطات','Tile shape','瓷砖形状','Fayans şekli'],
+'Carré':['Carré','مربع','Square','正方形','Kare'],
+'Rectangle horizontal':['Rectangle horizontal','مستطيل أفقي','Horizontal rectangle','横向长方形','Yatay dikdörtgen'],
+'Rectangle vertical':['Rectangle vertical','مستطيل عمودي','Vertical rectangle','纵向长方形','Dikey dikdörtgen'],
+'Losange':['Losange','معين','Diamond','菱形','Eşkenar dörtgen'],
+'Hexagone':['Hexagone','سداسي','Hexagon','六边形','Altıgen'],
+'Triangle':['Triangle','مثلث','Triangle','三角形','Üçgen'],
+'Organisation du pavage':['Organisation du pavage','تنظيم التبليط','Tiling layout','铺砖布局','Döşeme düzeni'],
+'Grille régulière':['Grille régulière','شبكة منتظمة','Regular grid','规则网格','Düzenli ızgara'],
+'Décalage en briques':['Décalage en briques','ترتيب متداخل كالبناء','Brick bond','错缝铺排','Tuğla dizilimi'],
+'Trame diagonale':['Trame diagonale','شبكة قطرية','Diagonal grid','对角网格','Çapraz ızgara'],
+'Réseau hexagonal':['Réseau hexagonal','شبكة سداسية','Hexagonal network','六边形网格','Altıgen ağ'],
+'Frise horizontale':['Frise horizontale','شريط أفقي','Horizontal band','横向饰带','Yatay bordür'],
+'Frise verticale':['Frise verticale','شريط عمودي','Vertical band','Dikey bordür','Dikey bordür'],
+'Format de composition':['Format de composition','تنسيق التكوين','Composition format','构图格式','Kompozisyon biçimi'],
+'Paysage · 1200 × 750':['Paysage · 1200 × 750','أفقي · 1200 × 750','Landscape · 1200 × 750','横向 · 1200 × 750','Yatay · 1200 × 750'],
+'Carré · 1000 × 1000':['Carré · 1000 × 1000','مربع · 1000 × 1000','Square · 1000 × 1000','正方形 · 1000 × 1000','Kare · 1000 × 1000'],
+'Portrait · 750 × 1200':['Portrait · 750 × 1200','عمودي · 750 × 1200','Portrait · 750 × 1200','纵向 · 750 × 1200','Dikey · 750 × 1200'],
+'Bandeau long · 1600 × 500':['Bandeau long · 1600 × 500','شريط طويل · 1600 × 500','Long strip · 1600 × 500','长条 · 1600 × 500','Uzun şerit · 1600 × 500'],
+'Bandeau vertical · 500 × 1600':['Bandeau vertical · 500 × 1600','شريط عمودي · 500 × 1600','Vertical strip · 500 × 1600','竖长条 · 500 × 1600','Dikey şerit · 500 × 1600'],
+'Références patrimoniales':['Références patrimoniales','مراجع تراثية','Heritage references','文化遗产参考','Kültürel miras kaynakları'],
+'Compositions inspirées de modèles documentés des ateliers Qallaline de Tunis.':['Compositions inspirées de modèles documentés des ateliers Qallaline de Tunis.','تكوينات مستوحاة من نماذج موثقة لورش القلالين في تونس.','Compositions inspired by documented patterns from Tunis Qallaline workshops.','灵感来自突尼斯卡拉林工坊有文献记录的纹样。','Tunus Kallalin atölyelerinin belgelenmiş desenlerinden esinlenen kompozisyonlar.'],
+'Consulter le catalogue scientifique INHA ↗':['Consulter le catalogue scientifique INHA ↗','اطّلع على فهرس INHA العلمي ↗','Explore the INHA research catalogue ↗','查看 INHA 学术目录 ↗','INHA bilimsel kataloğunu incele ↗'],
 '100 % navigateur · aucune donnée envoyée · by Kamel El Gazzah':['100 % navigateur · aucune donnée envoyée · by Kamel El Gazzah','يعمل بالكامل في المتصفح · لا تُرسل أي بيانات · by Kamel El Gazzah','100% browser-based · no data sent · by Kamel El Gazzah','完全在浏览器运行 · 不发送数据 · by Kamel El Gazzah','Tamamen tarayıcıda · veri gönderilmez · by Kamel El Gazzah'],
 'Zlizz — atelier de zellige et générateur de motifs géométriques répétitifs inspirés des arts décoratifs de Tunisie (Qallaline), d’Algérie et du Maroc. Explorez les mosaïques maghrébines, les étoiles, les rosaces, les symétries et les pavages, puis exportez vos créations.':[
 'Zlizz — atelier de zellige et générateur de motifs géométriques répétitifs inspirés des arts décoratifs de Tunisie (Qallaline), d’Algérie et du Maroc. Explorez les mosaïques maghrébines, les étoiles, les rosaces, les symétries et les pavages, puis exportez vos créations.',
